@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym & Fitness Management - UI Preview</title>
+    <style>
+        :root {
+            --navy: #162731;
+            --navy-light: #253846;
+            --mint: #57c7aa;
+            --mint-pale: #e5f7f1;
+            --page: #f4f6f7;
+            --white: #ffffff;
+            --text: #20313b;
+            --muted: #6f7d85;
+            --line: #e5eaed;
+            --shadow: 0 7px 24px rgba(19, 36, 44, 0.045);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.45;
+        }
+
+        button, input, select { font: inherit; }
+        button { cursor: pointer; }
+
+        .app {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 236px minmax(0, 1fr);
+        }
+
+        .sidebar {
+            background: var(--navy);
+            color: white;
+            padding: 28px 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 0 12px 36px;
+        }
+
+        .brand-mark {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--mint);
+            color: var(--navy);
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand strong { display: block; font-size: 15px; letter-spacing: .2px; }
+        .brand small { color: #aebcc3; font-size: 11px; }
+
+        .nav-label {
+            margin: 0 12px 11px;
+            color: #8da2ad;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .nav-button {
+            width: 100%;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            color: #c4d0d6;
+            text-align: left;
+            padding: 11px 13px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .nav-button:hover { background: var(--navy-light); color: white; }
+        .nav-button.active { background: #315548; color: white; font-weight: 650; }
+        .nav-button[hidden] { display: none; }
+        .nav-icon { width: 20px; text-align: center; font-size: 17px; line-height: 1; }
+
+        .sidebar-note {
+            margin: auto 8px 0;
+            padding: 15px;
+            border: 1px solid #36505d;
+            border-radius: 12px;
+            color: #b6c6cd;
+            font-size: 12px;
+        }
+
+        .sidebar-note strong { display: block; color: white; margin-bottom: 4px; }
+
+        .main { min-width: 0; }
+
+        .topbar {
+            height: 72px;
+            padding: 0 38px;
+            border-bottom: 1px solid var(--line);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .topbar strong { font-size: 15px; }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .role-switcher { display: flex; align-items: center; gap: 8px; }
+        .role-switcher label { white-space: nowrap; font-weight: 600; }
+        .role-select {
+            min-width: 118px;
+            padding: 7px 31px 7px 11px;
+            border: 1px solid #dce5e8;
+            border-radius: 8px;
+            background: white;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .role-select:focus { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+        .preview-tag {
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: var(--mint-pale);
+            color: #277a63;
+            font-weight: 700;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #dce5ea;
+            color: #345160;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+        }
+
+        .content { max-width: 1240px; margin: 0 auto; padding: 32px 38px 56px; }
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        h1 { margin: 0 0 5px; font-size: 26px; letter-spacing: -.7px; }
+        h2 { margin: 0; font-size: 17px; letter-spacing: -.25px; }
+        p { margin: 0; }
+        .subtitle { color: var(--muted); font-size: 13px; }
+
+        .button {
+            border: 0;
+            border-radius: 9px;
+            padding: 10px 15px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--mint);
+            color: #11392f;
+        }
+
+        .button:hover { background: #45b999; }
+        .button.secondary { background: #edf1f3; color: #40545f; }
+        .button.secondary:hover { background: #e0e8eb; }
+
+        .hero {
+            background: linear-gradient(115deg, #203b43, #18313b 65%, #214c47);
+            border-radius: 17px;
+            padding: 28px 31px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .hero .eyebrow { color: #9fe2ce; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; }
+        .hero h2 { font-size: 24px; margin: 7px 0; }
+        .hero p { max-width: 510px; color: #c6d7d8; font-size: 13px; }
+        .hero-symbol { font-size: 56px; color: #77d8bb; opacity: .85; line-height: 1; }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .dashboard-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+        .card-head { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px 10px; }
+        .card-head a { color: #338c74; font-size: 12px; font-weight: 650; text-decoration: none; }
+
+        .mini-list { padding: 0 22px 12px; }
+        .mini-row { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+        .mini-row:last-child { border-bottom: 0; }
+        .mini-badge { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--mint-pale); color: #267c63; font-size: 12px; font-weight: 750; }
+        .mini-row strong { display: block; font-size: 13px; }
+        .mini-row small { display: block; color: var(--muted); font-size: 11px; }
+        .mini-right { margin-left: auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+        .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; }
+        .search {
+            width: min(340px, 100%);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #f8fafb;
+            padding: 10px 12px;
+            outline: none;
+            font-size: 12px;
+        }
+        .search:focus, .field:focus { border-color: var(--mint); }
+        .toolbar-actions { display: flex; gap: 8px; }
+
+        .table-wrap { overflow-x: auto; }
+        table { border-collapse: collapse; width: 100%; font-size: 12px; }
+        th { color: var(--muted); background: #fbfcfc; font-weight: 700; text-align: left; padding: 13px 20px; white-space: nowrap; }
+        td { border-top: 1px solid var(--line); padding: 15px 20px; white-space: nowrap; }
+        td.name-cell { font-weight: 650; }
+        .pill { display: inline-block; border-radius: 999px; padding: 5px 9px; background: var(--mint-pale); color: #298169; font-size: 11px; font-weight: 700; }
+        .pill.blue { background: #eaf1f7; color: #4a7391; }
+        .pill.orange { background: #fff1df; color: #a66d2b; }
+        .table-action { border: 0; background: none; color: #2e8a72; padding: 2px 5px; font-size: 12px; font-weight: 650; }
+        .table-action.delete { color: #b56363; }
+        .empty { padding: 30px; color: var(--muted); text-align: center; }
+
+        .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+        .plan { padding: 23px; }
+        .plan h2 { margin-bottom: 8px; }
+        .plan .price { font-size: 26px; font-weight: 750; margin: 17px 0 6px; }
+        .plan .price small { font-size: 12px; color: var(--muted); font-weight: 400; }
+        .plan p { color: var(--muted); font-size: 12px; }
+        .plan ul { margin: 19px 0 0; padding-left: 18px; color: #4d626b; font-size: 12px; }
+        .plan li { margin: 8px 0; }
+
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .detail-card { padding: 22px; }
+        .detail-card h2 { margin-bottom: 14px; }
+        .detail-card p { color: var(--muted); font-size: 12px; line-height: 1.6; margin-bottom: 15px; }
+        .detail-card a { color: #267c63; font-size: 12px; font-weight: 700; text-decoration: none; display: inline-block; margin-top: 12px; }
+        .detail-card a:hover { text-decoration: underline; }
+        .detail-line { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+        .detail-line:last-child { border-bottom: 0; }
+        .detail-line span:first-child { color: var(--muted); }
+        .detail-line strong { text-align: right; }
+        .profile-head { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+        .profile-icon { width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; background: var(--mint-pale); color: #267c63; font-size: 20px; font-weight: 750; }
+        .profile-head h2 { margin-bottom: 3px; }
+        .profile-head p { color: var(--muted); font-size: 12px; }
+        .access-note { font-size: 11px; color: var(--muted); margin-top: 15px; }
+        .notice { background: #eaf5f1; color: #386d5e; border-radius: 10px; padding: 12px 16px; font-size: 12px; margin-bottom: 18px; }
+        .toast { position: fixed; right: 24px; bottom: 22px; background: var(--navy); color: white; padding: 11px 15px; border-radius: 9px; font-size: 12px; box-shadow: var(--shadow); display: none; z-index: 10; }
+        .toast.show { display: block; }
+
+        dialog { border: 0; border-radius: 15px; padding: 0; width: min(440px, calc(100% - 28px)); box-shadow: 0 25px 65px rgba(7, 25, 32, .25); }
+        dialog::backdrop { background: rgba(15, 31, 39, .52); }
+        .dialog-head { padding: 22px 25px 13px; border-bottom: 1px solid var(--line); }
+        .dialog-head h2 { margin-bottom: 4px; }
+        .dialog-head p { color: var(--muted); font-size: 12px; }
+        .form-body { padding: 20px 25px 24px; }
+        .form-row { margin-bottom: 16px; }
+        .form-row label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+        .field { width: 100%; padding: 10px 11px; border: 1px solid #d7e0e4; border-radius: 8px; outline: none; font-size: 13px; }
+        .form-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 21px; }
+
+        @media (max-width: 1050px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 760px) {
+            .app { display: block; }
+            .sidebar { padding: 13px; }
+            .brand { padding: 0 4px 12px; }
+            .nav-label, .sidebar-note { display: none; }
+            .nav { display: flex; gap: 5px; overflow-x: auto; }
+            .nav-button { flex: 0 0 auto; width: auto; margin: 0; padding: 9px 11px; white-space: nowrap; }
+            .nav-icon { display: none; }
+            .topbar { height: 58px; padding: 0 18px; }
+            .topbar-right .preview-tag, .avatar, .role-switcher label { display: none; }
+            .content { padding: 22px 17px 40px; }
+            .page-heading { align-items: start; }
+            h1 { font-size: 22px; }
+            .hero { padding: 23px; }
+            .hero-symbol { display: none; }
+            .plan-grid { grid-template-columns: 1fr; }
+            .detail-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .search { width: 100%; }
+            .toolbar-actions { justify-content: flex-end; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">G</div>
+                <div><strong>Gym & Fitness</strong><small>Management System</small></div>
+            </div>
+            <div class="nav-label">Main menu</div>
+            <nav class="nav" aria-label="Main menu">
+                <button class="nav-button active" data-role="admin" data-section="overview"><span class="nav-icon">▦</span>Overview</button>
+                <button class="nav-button" data-role="admin" data-section="members"><span class="nav-icon">◉</span>Members</button>
+                <button class="nav-button" data-role="admin" data-section="trainers"><span class="nav-icon">◇</span>Trainers</button>
+                <button class="nav-button" data-role="admin" data-section="plans"><span class="nav-icon">▤</span>Membership Plans</button>
+                <button class="nav-button" data-role="admin" data-section="schedule"><span class="nav-icon">▦</span>Class Schedule</button>
+                <button class="nav-button" data-role="admin" data-section="payments"><span class="nav-icon">◈</span>Payments</button>
+                <button class="nav-button" data-role="trainer" data-section="trainer-home" hidden><span class="nav-icon">▦</span>Overview</button>
+                <button class="nav-button" data-role="trainer" data-section="trainer-classes" hidden><span class="nav-icon">▤</span>My Classes</button>
+                <button class="nav-button" data-role="trainer" data-section="trainer-members" hidden><span class="nav-icon">◉</span>My Members</button>
+                <button class="nav-button" data-role="trainer" data-section="trainer-profile" hidden><span class="nav-icon">◇</span>My Profile</button>
+                <button class="nav-button" data-role="member" data-section="member-home" hidden><span class="nav-icon">▦</span>Overview</button>
+                <button class="nav-button" data-role="member" data-section="member-plan" hidden><span class="nav-icon">▤</span>My Membership</button>
+                <button class="nav-button" data-role="member" data-section="member-classes" hidden><span class="nav-icon">◇</span>Class Schedule</button>
+                <button class="nav-button" data-role="member" data-section="member-payments" hidden><span class="nav-icon">◈</span>My Payments</button>
+            </nav>
+            <div class="sidebar-note"><strong id="sidebar-role">Admin view</strong><span id="sidebar-description">Manage gym records from the staff menu.</span><div class="access-note">Jawad Ali · Absar Ahmed Khan</div></div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <strong id="topbar-title">Admin View</strong>
+                <div class="topbar-right">
+                    <span class="preview-tag">UI Prototype</span>
+                    <div class="role-switcher">
+                        <label for="role-switch">View as</label>
+                        <select class="role-select" id="role-switch" aria-label="Choose a role to preview">
+                            <option value="admin">Admin</option>
+                            <option value="trainer">Trainer</option>
+                            <option value="member">Member</option>
+                        </select>
+                    </div>
+                    <span class="avatar" id="role-avatar">A</span>
+                </div>
+            </header>
+
+            <div class="content">
+                <section class="section active" id="overview">
+                    <div class="page-heading">
+                        <div><h1>Overview</h1><p class="subtitle">The records planned for our C++ project.</p></div>
+                    </div>
+                    <div class="hero">
+                        <div><div class="eyebrow">Staff menu</div><h2>Manage daily gym records.</h2><p>Add members, assign trainers, record plans and payments, and check class times.</p></div>
+                        <div class="hero-symbol" aria-hidden="true">✳</div>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-head"><h2>Gym records</h2><a href="#" data-go="members">View members</a></div>
+                            <div class="mini-list">
+                                <div class="mini-row"><div class="mini-badge">ME</div><div><strong>Members</strong><small>Add, find, update, and remove records</small></div></div>
+                                <div class="mini-row"><div class="mini-badge">TR</div><div><strong>Trainers</strong><small>Trainer details and assignments</small></div></div>
+                                <div class="mini-row"><div class="mini-badge">PL</div><div><strong>Memberships</strong><small>Plans, joining dates, and expiry dates</small></div></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-head"><h2>Sessions and fees</h2><a href="#" data-go="schedule">View schedule</a></div>
+                            <div class="mini-list">
+                                <div class="mini-row"><div class="mini-badge">SC</div><div><strong>Schedules</strong><small>Class days, times, and trainers</small></div></div>
+                                <div class="mini-row"><div class="mini-badge">PA</div><div><strong>Payments</strong><small>Fees and payment status</small></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section" id="members">
+                    <div class="page-heading">
+                        <div><h1>Members</h1><p class="subtitle">Add, update, search, and remove member records.</p></div>
+                        <button class="button" id="add-member">+ Add member</button>
+                    </div>
+                    <div class="card">
+                        <div class="toolbar">
+                            <input class="search" id="member-search" type="search" placeholder="Search by name or ID" aria-label="Search members">
+                            <div class="toolbar-actions"><button class="button secondary" id="reset-members">Reset sample data</button></div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Member ID</th><th>Name</th><th>Membership plan</th><th>Actions</th></tr></thead>
+                                <tbody id="member-rows"></tbody>
+                            </table>
+                        </div>
+                        <div class="empty" id="member-empty" hidden>No members found.</div>
+                    </div>
+                </section>
+
+                <section class="section" id="trainers">
+                    <div class="page-heading"><div><h1>Trainers</h1><p class="subtitle">Trainer details and assigned classes.</p></div></div>
+                    <div class="notice">These are sample records showing how the trainer screen could look.</div>
+                    <div class="card table-wrap">
+                        <table>
+                            <thead><tr><th>Trainer ID</th><th>Name</th><th>Specialty</th><th>Assigned class</th></tr></thead>
+                            <tbody>
+                                <tr><td>T01</td><td class="name-cell">Hamza Farooq</td><td>Strength training</td><td>Strength Training</td></tr>
+                                <tr><td>T02</td><td class="name-cell">Sara Nadeem</td><td>Yoga</td><td>Yoga Basics</td></tr>
+                                <tr><td>T03</td><td class="name-cell">Bilal Raza</td><td>Cardio</td><td>Cardio Circuit</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="section" id="plans">
+                    <div class="page-heading"><div><h1>Membership Plans</h1><p class="subtitle">Plans a member can choose when joining.</p></div></div>
+                    <div class="notice">Plan prices are sample values for the UI presentation.</div>
+                    <div class="plan-grid">
+                        <div class="card plan"><span class="pill blue">1 month</span><div class="price">Rs. 3,000 <small>/ month</small></div><h2>Monthly</h2><p>A simple plan for someone starting at the gym.</p><ul><li>Gym access</li><li>Group classes</li><li>Renew every month</li></ul></div>
+                        <div class="card plan"><span class="pill">3 months</span><div class="price">Rs. 8,000 <small>/ quarter</small></div><h2>Quarterly</h2><p>For members who want a longer routine.</p><ul><li>Gym access</li><li>Group classes</li><li>Renew after three months</li></ul></div>
+                        <div class="card plan"><span class="pill orange">12 months</span><div class="price">Rs. 28,000 <small>/ year</small></div><h2>Yearly</h2><p>A full-year membership option.</p><ul><li>Gym access</li><li>Group classes</li><li>Renew once a year</li></ul></div>
+                    </div>
+                </section>
+
+                <section class="section" id="schedule">
+                    <div class="page-heading"><div><h1>Class Schedule</h1><p class="subtitle">See which trainer is teaching each class.</p></div></div>
+                    <div class="notice">This schedule is sample data for the UI presentation.</div>
+                    <div class="card table-wrap">
+                        <table>
+                            <thead><tr><th>Day</th><th>Time</th><th>Class</th><th>Trainer</th></tr></thead>
+                            <tbody>
+                                <tr><td>Monday</td><td>6:00 PM</td><td class="name-cell">Strength Training</td><td>Hamza Farooq</td></tr>
+                                <tr><td>Tuesday</td><td>8:00 AM</td><td class="name-cell">Yoga Basics</td><td>Sara Nadeem</td></tr>
+                                <tr><td>Wednesday</td><td>5:30 PM</td><td class="name-cell">Cardio Circuit</td><td>Bilal Raza</td></tr>
+                                <tr><td>Friday</td><td>6:00 PM</td><td class="name-cell">Strength Training</td><td>Hamza Farooq</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="section" id="payments">
+                    <div class="page-heading"><div><h1>Payments</h1><p class="subtitle">A basic record of membership payments.</p></div></div>
+                    <div class="notice">These are sample payments shown to explain the planned screen.</div>
+                    <div class="card table-wrap">
+                        <table>
+                            <thead><tr><th>Receipt</th><th>Member</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr><td>P001</td><td class="name-cell">Areeba Malik</td><td>Monthly</td><td>Rs. 3,000</td><td><span class="pill">Paid</span></td></tr>
+                                <tr><td>P002</td><td class="name-cell">Zain Haider</td><td>Quarterly</td><td>Rs. 8,000</td><td><span class="pill">Paid</span></td></tr>
+                                <tr><td>P003</td><td class="name-cell">Mehak Khan</td><td>Monthly</td><td>Rs. 3,000</td><td><span class="pill">Paid</span></td></tr>
+                                <tr><td>P004</td><td class="name-cell">Danish Noor</td><td>Yearly</td><td>Rs. 28,000</td><td><span class="pill orange">Pending</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="section" id="trainer-home">
+                    <div class="page-heading"><div><h1>Trainer Overview</h1><p class="subtitle">Your classes and the members you train.</p></div></div>
+                    <div class="hero"><div><div class="eyebrow">Trainer view</div><h2>Hamza Farooq</h2><p>See assigned classes and the members linked to your training sessions.</p></div><div class="hero-symbol" aria-hidden="true">✳</div></div>
+                    <div class="detail-grid">
+                        <div class="card detail-card"><h2>My schedule</h2><div class="detail-line"><span>Monday</span><strong>Strength Training · 6:00 PM</strong></div><div class="detail-line"><span>Friday</span><strong>Strength Training · 6:00 PM</strong></div><a href="#" data-go="trainer-classes">View my classes</a></div>
+                        <div class="card detail-card"><h2>Assigned members</h2><p>Open the list to see members linked to your training sessions.</p><a href="#" data-go="trainer-members">View my members</a></div>
+                    </div>
+                </section>
+
+                <section class="section" id="trainer-classes">
+                    <div class="page-heading"><div><h1>My Classes</h1><p class="subtitle">Sessions assigned to Hamza Farooq.</p></div></div>
+                    <div class="notice">Sample schedule for the UI presentation.</div>
+                    <div class="card table-wrap"><table><thead><tr><th>Day</th><th>Time</th><th>Class</th><th>Room</th></tr></thead><tbody>
+                        <tr><td>Monday</td><td>6:00 PM</td><td class="name-cell">Strength Training</td><td>Training Hall</td></tr>
+                        <tr><td>Friday</td><td>6:00 PM</td><td class="name-cell">Strength Training</td><td>Training Hall</td></tr>
+                    </tbody></table></div>
+                </section>
+
+                <section class="section" id="trainer-members">
+                    <div class="page-heading"><div><h1>My Members</h1><p class="subtitle">Members in your training group.</p></div></div>
+                    <div class="notice">Sample assignments for the UI presentation.</div>
+                    <div class="card table-wrap"><table><thead><tr><th>Member ID</th><th>Name</th><th>Assigned class</th></tr></thead><tbody>
+                        <tr><td>101</td><td class="name-cell">Areeba Malik</td><td>Strength Training</td></tr>
+                        <tr><td>102</td><td class="name-cell">Zain Haider</td><td>Strength Training</td></tr>
+                        <tr><td>103</td><td class="name-cell">Mehak Khan</td><td>Strength Training</td></tr>
+                    </tbody></table></div>
+                </section>
+
+                <section class="section" id="trainer-profile">
+                    <div class="page-heading"><div><h1>My Profile</h1><p class="subtitle">Trainer details shown in this preview.</p></div></div>
+                    <div class="card detail-card"><div class="profile-head"><span class="profile-icon">HF</span><div><h2>Hamza Farooq</h2><p>Strength Training</p></div></div><div class="detail-line"><span>Trainer ID</span><strong>T01</strong></div><div class="detail-line"><span>Specialty</span><strong>Strength training</strong></div><div class="detail-line"><span>Assigned days</span><strong>Monday and Friday</strong></div></div>
+                </section>
+
+                <section class="section" id="member-home">
+                    <div class="page-heading"><div><h1>Member Overview</h1><p class="subtitle">Your own membership at a glance.</p></div></div>
+                    <div class="hero"><div><div class="eyebrow">Member view</div><h2>Areeba Malik</h2><p>See your membership plan, class times, and payment record.</p></div><div class="hero-symbol" aria-hidden="true">✳</div></div>
+                    <div class="detail-grid">
+                        <div class="card detail-card"><h2>My membership</h2><div class="detail-line"><span>Plan</span><strong>Monthly</strong></div><div class="detail-line"><span>Fee</span><strong>Rs. 3,000</strong></div><a href="#" data-go="member-plan">View plan details</a></div>
+                        <div class="card detail-card"><h2>My payment</h2><div class="detail-line"><span>Receipt</span><strong>P001</strong></div><div class="detail-line"><span>Status</span><strong>Paid</strong></div><a href="#" data-go="member-payments">View payment record</a></div>
+                    </div>
+                </section>
+
+                <section class="section" id="member-plan">
+                    <div class="page-heading"><div><h1>My Membership</h1><p class="subtitle">Your plan details.</p></div></div>
+                    <div class="notice">Sample details for Areeba Malik in this UI preview.</div>
+                    <div class="card detail-card"><div class="profile-head"><span class="profile-icon">AM</span><div><h2>Areeba Malik</h2><p>Member ID 101</p></div></div><div class="detail-line"><span>Plan</span><strong>Monthly</strong></div><div class="detail-line"><span>Fee</span><strong>Rs. 3,000</strong></div><div class="detail-line"><span>Includes</span><strong>Gym access and group classes</strong></div><div class="detail-line"><span>Renewal</span><strong>Every month</strong></div></div>
+                </section>
+
+                <section class="section" id="member-classes">
+                    <div class="page-heading"><div><h1>Class Schedule</h1><p class="subtitle">Available sessions you can attend.</p></div></div>
+                    <div class="notice">Sample class times for the UI presentation.</div>
+                    <div class="card table-wrap"><table><thead><tr><th>Day</th><th>Time</th><th>Class</th><th>Trainer</th></tr></thead><tbody>
+                        <tr><td>Monday</td><td>6:00 PM</td><td class="name-cell">Strength Training</td><td>Hamza Farooq</td></tr>
+                        <tr><td>Tuesday</td><td>8:00 AM</td><td class="name-cell">Yoga Basics</td><td>Sara Nadeem</td></tr>
+                        <tr><td>Wednesday</td><td>5:30 PM</td><td class="name-cell">Cardio Circuit</td><td>Bilal Raza</td></tr>
+                        <tr><td>Friday</td><td>6:00 PM</td><td class="name-cell">Strength Training</td><td>Hamza Farooq</td></tr>
+                    </tbody></table></div>
+                </section>
+
+                <section class="section" id="member-payments">
+                    <div class="page-heading"><div><h1>My Payments</h1><p class="subtitle">Your membership payment record.</p></div></div>
+                    <div class="notice">Sample payment shown for Areeba Malik.</div>
+                    <div class="card table-wrap"><table><thead><tr><th>Receipt</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+                        <tr><td>P001</td><td class="name-cell">Monthly</td><td>Rs. 3,000</td><td><span class="pill">Paid</span></td></tr>
+                    </tbody></table></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <dialog id="member-dialog">
+        <div class="dialog-head"><h2 id="dialog-title">Add member</h2><p>Enter the basic member details.</p></div>
+        <form id="member-form" class="form-body">
+            <div class="form-row"><label for="member-id">Member ID</label><input class="field" id="member-id" type="number" min="1" required></div>
+            <div class="form-row"><label for="member-name">Full name</label><input class="field" id="member-name" type="text" maxlength="60" required></div>
+            <div class="form-row"><label for="member-plan">Membership plan</label><select class="field" id="member-plan" required><option>Monthly</option><option>Quarterly</option><option>Yearly</option></select></div>
+            <div class="form-actions"><button class="button secondary" type="button" id="cancel-dialog">Cancel</button><button class="button" type="submit" id="save-member">Save member</button></div>
+        </form>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+        const sampleMembers = [
+            { id: 101, name: "Areeba Malik", plan: "Monthly" },
+            { id: 102, name: "Zain Haider", plan: "Quarterly" },
+            { id: 103, name: "Mehak Khan", plan: "Monthly" },
+            { id: 104, name: "Danish Noor", plan: "Yearly" }
+        ];
+
+        const storageKey = "gym-ui-preview-members";
+        let members;
+        try {
+            members = JSON.parse(localStorage.getItem(storageKey)) || sampleMembers.slice();
+            if (!Array.isArray(members)) members = sampleMembers.slice();
+        } catch (error) {
+            members = sampleMembers.slice();
+        }
+
+        const dialog = document.getElementById("member-dialog");
+        const form = document.getElementById("member-form");
+        const search = document.getElementById("member-search");
+        const rows = document.getElementById("member-rows");
+        const roleSwitch = document.getElementById("role-switch");
+        let currentRole = "admin";
+        let editingId = null;
+        let toastTimer;
+
+        function saveDemo() {
+            try { localStorage.setItem(storageKey, JSON.stringify(members)); } catch (error) {}
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2500);
+        }
+
+        function showSection(name) {
+            const allowedButton = document.querySelector('.nav-button[data-role="' + currentRole + '"][data-section="' + name + '"]');
+            if (!allowedButton) return;
+            document.querySelectorAll(".section").forEach(function (section) {
+                section.classList.toggle("active", section.id === name);
+            });
+            document.querySelectorAll(".nav-button").forEach(function (button) {
+                button.classList.toggle("active", button.dataset.section === name);
+            });
+        }
+
+        function showRole(role) {
+            const roles = {
+                admin: { title: "Admin View", label: "Admin view", description: "Manage gym records from the staff menu.", first: "overview", avatar: "A" },
+                trainer: { title: "Trainer View", label: "Trainer view", description: "See assigned classes and members.", first: "trainer-home", avatar: "T" },
+                member: { title: "Member View", label: "Member view", description: "See membership, class times, and payments.", first: "member-home", avatar: "M" }
+            };
+            if (!roles[role]) return;
+            currentRole = role;
+            roleSwitch.value = role;
+            document.getElementById("topbar-title").textContent = roles[role].title;
+            document.getElementById("sidebar-role").textContent = roles[role].label;
+            document.getElementById("sidebar-description").textContent = roles[role].description;
+            document.getElementById("role-avatar").textContent = roles[role].avatar;
+            document.querySelectorAll(".nav-button").forEach(function (button) {
+                button.hidden = button.dataset.role !== role;
+            });
+            if (dialog.open) dialog.close();
+            showSection(roles[role].first);
+        }
+
+        roleSwitch.addEventListener("change", function () { showRole(roleSwitch.value); });
+        document.querySelectorAll(".nav-button").forEach(function (button) {
+            button.addEventListener("click", function () { showSection(button.dataset.section); });
+        });
+        document.querySelectorAll("[data-go]").forEach(function (link) {
+            link.addEventListener("click", function (event) {
+                event.preventDefault();
+                showSection(link.dataset.go);
+            });
+        });
+
+        function renderMembers() {
+            const query = search.value.trim().toLowerCase();
+            const shown = members.filter(function (member) {
+                return member.name.toLowerCase().includes(query) || String(member.id).includes(query);
+            });
+            rows.replaceChildren();
+            document.getElementById("member-empty").hidden = shown.length !== 0;
+
+            shown.forEach(function (member) {
+                const row = document.createElement("tr");
+                const id = document.createElement("td");
+                const name = document.createElement("td");
+                const plan = document.createElement("td");
+                const actions = document.createElement("td");
+                id.textContent = member.id;
+                name.textContent = member.name;
+                name.className = "name-cell";
+                plan.textContent = member.plan;
+
+                const edit = document.createElement("button");
+                edit.className = "table-action";
+                edit.textContent = "Edit";
+                edit.addEventListener("click", function () { openMemberDialog(member); });
+                const remove = document.createElement("button");
+                remove.className = "table-action delete";
+                remove.textContent = "Delete";
+                remove.addEventListener("click", function () {
+                    if (confirm("Delete " + member.name + " from this demo?")) {
+                        members = members.filter(function (item) { return item.id !== member.id; });
+                        saveDemo();
+                        renderMembers();
+                        showToast("Member deleted");
+                    }
+                });
+                actions.append(edit, remove);
+                row.append(id, name, plan, actions);
+                rows.appendChild(row);
+            });
+        }
+
+        function openMemberDialog(member) {
+            if (currentRole !== "admin") return;
+            editingId = member ? member.id : null;
+            document.getElementById("dialog-title").textContent = member ? "Update member" : "Add member";
+            document.getElementById("save-member").textContent = member ? "Save changes" : "Save member";
+            document.getElementById("member-id").value = member ? member.id : "";
+            document.getElementById("member-id").readOnly = !!member;
+            document.getElementById("member-name").value = member ? member.name : "";
+            document.getElementById("member-plan").value = member ? member.plan : "Monthly";
+            dialog.showModal();
+        }
+
+        document.getElementById("add-member").addEventListener("click", function () { openMemberDialog(null); });
+        document.getElementById("cancel-dialog").addEventListener("click", function () { dialog.close(); });
+        search.addEventListener("input", renderMembers);
+
+        document.getElementById("reset-members").addEventListener("click", function () {
+            members = sampleMembers.map(function (member) {
+                return { id: member.id, name: member.name, plan: member.plan };
+            });
+            search.value = "";
+            saveDemo();
+            renderMembers();
+            showToast("Sample data restored");
+        });
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            if (currentRole !== "admin") return;
+            const id = Number(document.getElementById("member-id").value);
+            const name = document.getElementById("member-name").value.trim();
+            const plan = document.getElementById("member-plan").value;
+            if (!Number.isInteger(id) || id < 1 || !name) return;
+
+            if (editingId === null) {
+                if (members.some(function (member) { return member.id === id; })) {
+                    alert("This member ID already exists.");
+                    return;
+                }
+                members.push({ id: id, name: name, plan: plan });
+                showToast("Member added");
+            } else {
+                const member = members.find(function (item) { return item.id === editingId; });
+                if (member) {
+                    member.name = name;
+                    member.plan = plan;
+                }
+                showToast("Member updated");
+            }
+            saveDemo();
+            renderMembers();
+            dialog.close();
+        });
+
+        renderMembers();
+        showRole("admin");
+    </script>
+</body>
+</html>
