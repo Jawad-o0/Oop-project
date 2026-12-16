@@ -15,7 +15,8 @@ public:
         cout << "2. Show members\n";
         cout << "3. Update member\n";
         cout << "4. Delete member\n";
-        cout << "5. Exit\n";
+        cout << "5. Find member by ID\n";
+        cout << "6. Exit\n";
     }
 
     int readNumber(string prompt) const {
@@ -37,6 +38,12 @@ public:
         return text;
     }
 
+    void showMember(const Member& member) const {
+        cout << "ID: " << member.getId()
+             << " | Name: " << member.getName()
+             << " | Plan: " << member.getPlan() << endl;
+    }
+
     void showMembers(const vector<Member>& members) const {
         if (members.empty()) {
             cout << "No members found.\n";
@@ -44,9 +51,7 @@ public:
         }
 
         for (const Member& member : members) {
-            cout << "ID: " << member.getId()
-                 << " | Name: " << member.getName()
-                 << " | Plan: " << member.getPlan() << endl;
+            showMember(member);
         }
     }
 
