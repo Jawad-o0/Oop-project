@@ -51,10 +51,18 @@ public:
                 } else {
                     view.showMessage("Member not found.");
                 }
-            } else if (choice != 5) {
-                view.showMessage("Choose a number from 1 to 5.");
+            } else if (choice == 5) {
+                int id = view.readNumber("ID to find: ");
+                int index = model.findMemberIndex(id);
+                if (index == -1) {
+                    view.showMessage("Member not found.");
+                } else {
+                    view.showMember(model.getMembers()[index]);
+                }
+            } else if (choice != 6) {
+                view.showMessage("Choose a number from 1 to 6.");
             }
-        } while (choice != 5);
+        } while (choice != 6);
     }
 };
 

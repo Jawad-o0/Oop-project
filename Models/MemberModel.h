@@ -49,6 +49,10 @@ public:
         load();
     }
 
+    int findMemberIndex(int id) const {
+        return findIndex(id);
+    }
+
     bool addMember(int id, string name, string plan) {
         if (findIndex(id) != -1) {
             return false;
