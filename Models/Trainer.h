@@ -28,6 +28,14 @@ public:
     string getSpecialty() const {
         return specialty;
     }
+
+    void setName(string newName) {
+        name = newName;
+    }
+
+    void setSpecialty(string newSpecialty) {
+        specialty = newSpecialty;
+    }
 };
 
 #endif
