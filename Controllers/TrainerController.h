@@ -2,6 +2,7 @@
 #define TRAINER_CONTROLLER_H
 
 #include "../Models/TrainerModel.h"
+#include "../Models/SessionModel.h"
 #include "../Views/TrainerView.h"
 
 class TrainerController {
@@ -15,6 +16,7 @@ public:
         do {
             view.showMenu();
             choice = view.readNumber("Choose an option: ");
+            if (cin.eof()) break;
 
             if (choice == 1) {
                 int id = view.readNumber("Trainer ID: ");
@@ -46,7 +48,10 @@ public:
                 }
             } else if (choice == 4) {
                 int id = view.readNumber("ID to delete: ");
-                if (model.deleteTrainer(id)) {
+                SessionModel sessions;
+                if (sessions.hasTrainer(id)) {
+                    view.showMessage("Delete this trainer's sessions first.");
+                } else if (model.deleteTrainer(id)) {
                     view.showMessage("Trainer deleted.");
                 } else {
                     view.showMessage("Trainer not found.");

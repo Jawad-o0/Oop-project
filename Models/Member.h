@@ -1,40 +1,30 @@
 #ifndef MEMBER_H
 #define MEMBER_H
 
-#include <string>
+#include "Person.h"
 using namespace std;
 
-class Member {
+class Member : public Person {
 private:
-    int id;
-    string name;
     string plan;
 
 public:
-    Member(int memberId, string memberName, string memberPlan) {
-        id = memberId;
-        name = memberName;
-        plan = memberPlan;
-    }
-
-    int getId() const {
-        return id;
-    }
-
-    string getName() const {
-        return name;
-    }
+    Member() : Person(), plan("") {}
+    Member(int memberId, string memberName, string memberPlan)
+        : Person(memberId, memberName), plan(memberPlan) {}
+    Member(const Member& other) : Person(other), plan(other.plan) {}
+    ~Member() override {}
 
     string getPlan() const {
         return plan;
     }
 
-    void setName(string newName) {
-        name = newName;
-    }
-
     void setPlan(string newPlan) {
         plan = newPlan;
+    }
+
+    string getRole() const override {
+        return "Member";
     }
 };
 
