@@ -2,6 +2,9 @@
 #define MEMBER_CONTROLLER_H
 
 #include "../Models/MemberModel.h"
+#include "../Models/MembershipModel.h"
+#include "../Models/SessionModel.h"
+#include "../Models/PaymentModel.h"
 #include "../Views/MemberView.h"
 
 class MemberController {
@@ -15,6 +18,7 @@ public:
         do {
             view.showMenu();
             choice = view.readNumber("Choose an option: ");
+            if (cin.eof()) break;
 
             if (choice == 1) {
                 int id = view.readNumber("Member ID: ");
@@ -46,7 +50,12 @@ public:
                 }
             } else if (choice == 4) {
                 int id = view.readNumber("ID to delete: ");
-                if (model.deleteMember(id)) {
+                MembershipModel memberships;
+                SessionModel sessions;
+                PaymentModel payments;
+                if (memberships.hasMember(id) || sessions.hasMember(id) || payments.hasMember(id)) {
+                    view.showMessage("Delete this member's memberships, sessions and payments first.");
+                } else if (model.deleteMember(id)) {
                     view.showMessage("Member deleted.");
                 } else {
                     view.showMessage("Member not found.");
@@ -59,10 +68,17 @@ public:
                 } else {
                     view.showMember(model.getMembers()[index]);
                 }
-            } else if (choice != 6) {
-                view.showMessage("Choose a number from 1 to 6.");
+            } else if (choice == 6) {
+                string name = view.readText("Name to find: ");
+                int index = model.findMemberIndex(name);
+                if (index == -1) view.showMessage("Member not found.");
+                else view.showMember(model.getMembers()[index]);
+            } else if (choice == 7) {
+                view.showMembers(model.getMembersSortedByName());
+            } else if (choice != 8) {
+                view.showMessage("Choose a number from 1 to 8.");
             }
-        } while (choice != 6);
+        } while (choice != 8);
     }
 };
 

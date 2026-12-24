@@ -16,13 +16,16 @@ public:
         cout << "3. Update member\n";
         cout << "4. Delete member\n";
         cout << "5. Find member by ID\n";
-        cout << "6. Exit\n";
+        cout << "6. Find member by name\n";
+        cout << "7. Show members by name\n";
+        cout << "8. Back\n";
     }
 
     int readNumber(string prompt) const {
         int number;
         cout << prompt;
         if (!(cin >> number)) {
+            if (cin.eof()) return -1;
             cin.clear();
             cin.ignore(1000, '\n');
             return -1;

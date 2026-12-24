@@ -22,6 +22,7 @@ public:
         int number;
         cout << prompt;
         if (!(cin >> number)) {
+            if (cin.eof()) return -1;
             cin.clear();
             cin.ignore(1000, '\n');
             return -1;

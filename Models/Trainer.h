@@ -1,40 +1,30 @@
 #ifndef TRAINER_H
 #define TRAINER_H
 
-#include <string>
+#include "Person.h"
 using namespace std;
 
-class Trainer {
+class Trainer : public Person {
 private:
-    int id;
-    string name;
     string specialty;
 
 public:
-    Trainer(int trainerId, string trainerName, string trainerSpecialty) {
-        id = trainerId;
-        name = trainerName;
-        specialty = trainerSpecialty;
-    }
-
-    int getId() const {
-        return id;
-    }
-
-    string getName() const {
-        return name;
-    }
+    Trainer() : Person(), specialty("") {}
+    Trainer(int trainerId, string trainerName, string trainerSpecialty)
+        : Person(trainerId, trainerName), specialty(trainerSpecialty) {}
+    Trainer(const Trainer& other) : Person(other), specialty(other.specialty) {}
+    ~Trainer() override {}
 
     string getSpecialty() const {
         return specialty;
     }
 
-    void setName(string newName) {
-        name = newName;
-    }
-
     void setSpecialty(string newSpecialty) {
         specialty = newSpecialty;
+    }
+
+    string getRole() const override {
+        return "Trainer";
     }
 };
 

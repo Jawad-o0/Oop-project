@@ -2,9 +2,11 @@
 #define TRAINER_MODEL_H
 
 #include <fstream>
+#include <stdexcept>
 #include <string>
 #include <vector>
 #include "Trainer.h"
+#include "FindById.h"
 using namespace std;
 
 class TrainerModel {
@@ -12,12 +14,7 @@ private:
     vector<Trainer> trainers;
 
     int findIndex(int id) const {
-        for (int i = 0; i < (int)trainers.size(); i++) {
-            if (trainers[i].getId() == id) {
-                return i;
-            }
-        }
-        return -1;
+        return findById(trainers, id);
     }
 
     void load() {
@@ -37,11 +34,13 @@ private:
 
     void save() const {
         ofstream file("Data/trainers.txt");
+        if (!file) throw runtime_error("Could not save trainers.");
         for (const Trainer& trainer : trainers) {
             file << trainer.getId() << endl;
             file << trainer.getName() << endl;
             file << trainer.getSpecialty() << endl;
         }
+        if (!file) throw runtime_error("Could not save trainers.");
     }
 
 public:
