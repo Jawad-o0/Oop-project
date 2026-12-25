@@ -13,13 +13,16 @@ public:
         cout << "\nGym Trainer Records\n";
         cout << "1. Add trainer\n";
         cout << "2. Show trainers\n";
-        cout << "3. Exit\n";
+        cout << "3. Update trainer\n";
+        cout << "4. Delete trainer\n";
+        cout << "5. Exit\n";
     }
 
     int readNumber(string prompt) const {
         int number;
         cout << prompt;
         if (!(cin >> number)) {
+            if (cin.eof()) return -1;
             cin.clear();
             cin.ignore(1000, '\n');
             return -1;
