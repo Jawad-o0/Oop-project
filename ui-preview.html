@@ -148,6 +148,9 @@
     .search-box input { width: 100%; border: 0; outline: 0; background: transparent; font-size: 12px; color: var(--ink); }
     .search-box input::placeholder { color: #a1a8a8; }
     .toolbar-note { color: #9ba3a2; font-size: 11px; }
+    .toolbar-actions { display: flex; align-items: center; gap: 16px; }
+    .sort-button { border: 0; background: none; color: var(--teal); font-size: 11px; font-weight: 750; }
+    .sort-button:hover { text-decoration: underline; }
     .table-panel { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 13px 13px; overflow-x: auto; background: white; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
     th { padding: 14px 19px; color: #899393; background: #fbfcfb; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
@@ -162,6 +165,7 @@
     .row-actions button:hover { text-decoration: underline; }
     .row-actions .remove { color: var(--red); }
     .table-empty { padding: 35px; text-align: center; color: var(--muted); font-size: 12px; }
+    .form-error { margin: 0; color: var(--red); font-size: 12px; }
 
     .rail-label { color: var(--teal); font-size: 10px; letter-spacing: .18em; font-weight: 850; text-transform: uppercase; margin-bottom: 10px; }
     .rail h2 { font-size: 19px; line-height: 1.25; margin: 0 0 9px; }
@@ -293,6 +297,8 @@
               <article class="panel"><div class="panel-head"><h3>Members</h3><button class="text-link" data-open-page="members">View all ↗</button></div><div class="record-list" id="recent-members"></div></article>
               <article class="panel"><div class="panel-head"><h3>Trainers</h3><button class="text-link" data-open-page="trainers">View all ↗</button></div><div class="record-list" id="recent-trainers"></div></article>
             </div>
+            <div class="section-head" style="margin-top: 30px"><h2>All people</h2><span class="subhead">Members and trainers together</span></div>
+            <div class="table-panel" style="border-top: 1px solid var(--line); border-radius: 13px"><table><thead><tr><th>Role</th><th>ID</th><th>Name</th></tr></thead><tbody id="people-rows"></tbody></table></div>
           </section>
 
           <section class="page" id="members">
@@ -303,13 +309,13 @@
             <div class="list-toolbar">
               <label class="search-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-                <input id="member-search" type="number" min="1" placeholder="Find member by ID" aria-label="Find member by ID">
+                <input id="member-search" type="search" placeholder="Find by ID or name" aria-label="Find member by ID or name">
               </label>
-              <span class="toolbar-note" id="member-table-count">4 member records</span>
+              <div class="toolbar-actions"><button class="sort-button" id="sort-members" type="button">Sort by name</button><span class="toolbar-note" id="member-table-count">4 member records</span></div>
             </div>
             <div class="table-panel">
               <table><thead><tr><th>ID</th><th>Member</th><th>Plan</th><th>Actions</th></tr></thead><tbody id="member-rows"></tbody></table>
-              <div class="table-empty" id="member-empty" hidden>No member found with that ID.</div>
+              <div class="table-empty" id="member-empty" hidden>No member found.</div>
             </div>
           </section>
 
@@ -326,21 +332,21 @@
           </section>
 
           <section class="page" id="memberships">
-            <div class="page-head"><div><p class="eyebrow">Records / 04</p><h1>Memberships</h1><p class="subhead">Keep each member's start and end dates together.</p></div></div>
-            <div class="list-toolbar"><span class="toolbar-note">Example record</span><span class="toolbar-note">The C++ menu can add, show, change and delete memberships.</span></div>
-            <div class="table-panel"><table><thead><tr><th>Member ID</th><th>Plan</th><th>Start date</th><th>End date</th></tr></thead><tbody><tr><td class="id-cell">#101</td><td>Monthly</td><td>2026-12-01</td><td>2027-01-01</td></tr></tbody></table></div>
+            <div class="page-head"><div><p class="eyebrow">Records / 04</p><h1>Memberships</h1><p class="subhead">Keep each member's start and end dates together.</p></div><button class="button" data-add="membership">+ Add membership</button></div>
+            <div class="list-toolbar"><span class="toolbar-note" id="membership-table-count"></span><span class="toolbar-note">One membership per member</span></div>
+            <div class="table-panel"><table><thead><tr><th>Member ID</th><th>Plan</th><th>Start date</th><th>End date</th><th>Actions</th></tr></thead><tbody id="membership-rows"></tbody></table><div class="table-empty" id="membership-empty" hidden>No memberships yet.</div></div>
           </section>
 
           <section class="page" id="sessions">
-            <div class="page-head"><div><p class="eyebrow">Records / 05</p><h1>Training sessions</h1><p class="subhead">Match a member and trainer to a day and time.</p></div></div>
-            <div class="list-toolbar"><span class="toolbar-note">Example record</span><span class="toolbar-note">The C++ menu can add, show, change and delete sessions.</span></div>
-            <div class="table-panel"><table><thead><tr><th>Session ID</th><th>Member ID</th><th>Trainer ID</th><th>Day and time</th></tr></thead><tbody><tr><td class="id-cell">#301</td><td>#101</td><td>#201</td><td>Monday, 09:00</td></tr></tbody></table></div>
+            <div class="page-head"><div><p class="eyebrow">Records / 05</p><h1>Training sessions</h1><p class="subhead">Match a member and trainer to a day and time.</p></div><button class="button" data-add="session">+ Add session</button></div>
+            <div class="list-toolbar"><span class="toolbar-note" id="session-table-count"></span><span class="toolbar-note">Uses existing members and trainers</span></div>
+            <div class="table-panel"><table><thead><tr><th>Session ID</th><th>Member</th><th>Trainer</th><th>Day and time</th><th>Actions</th></tr></thead><tbody id="session-rows"></tbody></table><div class="table-empty" id="session-empty" hidden>No sessions yet.</div></div>
           </section>
 
           <section class="page" id="payments">
-            <div class="page-head"><div><p class="eyebrow">Records / 06</p><h1>Payments</h1><p class="subhead">See each amount and whether it is paid or pending.</p></div></div>
-            <div class="list-toolbar"><span class="toolbar-note">Example record</span><span class="toolbar-note">The C++ menu can add, show, change and delete payments.</span></div>
-            <div class="table-panel"><table><thead><tr><th>Payment ID</th><th>Member ID</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td class="id-cell">#401</td><td>#101</td><td>Rs. 2,500.00</td><td><span class="chip warm">Pending</span></td></tr></tbody></table></div>
+            <div class="page-head"><div><p class="eyebrow">Records / 06</p><h1>Payments</h1><p class="subhead">See each amount and whether it is paid or pending.</p></div><button class="button" data-add="payment">+ Add payment</button></div>
+            <div class="list-toolbar"><span class="toolbar-note" id="payment-table-count"></span><span class="toolbar-note">Uses existing members</span></div>
+            <div class="table-panel"><table><thead><tr><th>Payment ID</th><th>Member</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody id="payment-rows"></tbody></table><div class="table-empty" id="payment-empty" hidden>No payments yet.</div></div>
           </section>
         </main>
 
@@ -362,7 +368,7 @@
               <div class="field-item"><span>Payment</span><strong>Member · Amount · Status</strong></div>
             </div>
           </div>
-          <div class="rail-foot">This screen uses sample records to show the planned interface. The C++ program keeps its own records in text files.</div>
+          <div class="rail-foot">This interactive preview uses sample records. Changes here reset on refresh. The C++ program saves its own records in text files.</div>
         </aside>
       </div>
     </div>
@@ -371,10 +377,19 @@
   <dialog id="record-dialog" aria-labelledby="dialog-title">
     <div class="dialog-head"><h2 id="dialog-title">Add member</h2><p id="dialog-description">Enter the record details below.</p></div>
     <form id="record-form" class="dialog-body">
-      <label class="form-field"><span id="id-label">Member ID</span><input id="record-id" type="number" min="1" required></label>
-      <label class="form-field"><span>Full name</span><input id="record-name" type="text" maxlength="60" required></label>
+      <label class="form-field" id="id-field"><span id="id-label">Member ID</span><input id="record-id" type="number" min="1"></label>
+      <label class="form-field" id="member-field" hidden><span>Member</span><select id="record-member"></select></label>
+      <label class="form-field" id="trainer-field" hidden><span>Trainer</span><select id="record-trainer"></select></label>
+      <label class="form-field" id="name-field"><span>Full name</span><input id="record-name" type="text" maxlength="60"></label>
       <label class="form-field" id="plan-field"><span>Membership plan</span><select id="record-plan"><option>Monthly</option><option>Quarterly</option><option>Yearly</option></select></label>
       <label class="form-field" id="specialty-field" hidden><span>Specialty</span><input id="record-specialty" type="text" maxlength="60"></label>
+      <label class="form-field" id="start-field" hidden><span>Start date</span><input id="record-start" type="date"></label>
+      <label class="form-field" id="end-field" hidden><span>End date</span><input id="record-end" type="date"></label>
+      <label class="form-field" id="day-field" hidden><span>Day</span><input id="record-day" type="text" maxlength="30" placeholder="Monday"></label>
+      <label class="form-field" id="time-field" hidden><span>Time</span><input id="record-time" type="text" maxlength="30" placeholder="09:00"></label>
+      <label class="form-field" id="amount-field" hidden><span>Amount (Rs.)</span><input id="record-amount" type="number" min="0.01" step="0.01"></label>
+      <label class="form-field" id="status-field" hidden><span>Status</span><select id="record-status"><option>Pending</option><option>Paid</option></select></label>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
       <div class="dialog-actions"><button class="button light" type="button" id="cancel-record">Cancel</button><button class="button" type="submit" id="save-record">Save record</button></div>
     </form>
   </dialog>
@@ -398,6 +413,18 @@
       { id: 202, name: "Sara Nadeem", specialty: "Yoga" },
       { id: 203, name: "Bilal Raza", specialty: "Cardio" }
     ];
+    const memberships = [
+      { memberId: 101, startDate: "2026-11-01", endDate: "2026-12-01" },
+      { memberId: 102, startDate: "2026-11-15", endDate: "2027-02-15" }
+    ];
+    const sessions = [
+      { id: 301, memberId: 101, trainerId: 201, day: "Monday", time: "09:00" },
+      { id: 302, memberId: 102, trainerId: 203, day: "Wednesday", time: "17:00" }
+    ];
+    const payments = [
+      { id: 401, memberId: 101, amount: 2500, status: "Paid" },
+      { id: 402, memberId: 102, amount: 6000, status: "Pending" }
+    ];
 
     const pages = document.querySelectorAll(".page");
     const navButtons = document.querySelectorAll(".nav button");
@@ -409,6 +436,33 @@
     let deletingType = "member";
     let deletingId = null;
     let toastTimer;
+    let sortMembers = false;
+
+    function recordsFor(type) {
+      return { member: members, trainer: trainers, membership: memberships, session: sessions, payment: payments }[type];
+    }
+
+    function keyFor(type, record) {
+      return type === "membership" ? record.memberId : record.id;
+    }
+
+    function labelFor(type, record) {
+      return record.name || (type + " #" + keyFor(type, record));
+    }
+
+    function memberName(id) {
+      const member = members.find(function(item) { return item.id === id; });
+      return member ? member.name : "#" + id;
+    }
+
+    function trainerName(id) {
+      const trainer = trainers.find(function(item) { return item.id === id; });
+      return trainer ? trainer.name : "#" + id;
+    }
+
+    function setCount(type, count) {
+      document.getElementById(type + "-table-count").textContent = count + " " + type + (count === 1 ? " record" : " records");
+    }
 
     function showPage(name) {
       pages.forEach(function(page) { page.classList.toggle("active", page.id === name); });
@@ -445,21 +499,21 @@
       cell.append(wrap);
     }
 
-    function makeActions(row, type, person) {
+    function makeActions(row, type, record) {
       const cell = row.insertCell();
       const wrap = document.createElement("div");
       wrap.className = "row-actions";
       const edit = document.createElement("button");
       edit.type = "button";
       edit.textContent = "Edit";
-      edit.setAttribute("aria-label", "Edit " + person.name);
-      edit.addEventListener("click", function() { openRecord(type, person); });
+      edit.setAttribute("aria-label", "Edit " + labelFor(type, record));
+      edit.addEventListener("click", function() { openRecord(type, record); });
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "remove";
       remove.textContent = "Delete";
-      remove.setAttribute("aria-label", "Delete " + person.name);
-      remove.addEventListener("click", function() { openDelete(type, person); });
+      remove.setAttribute("aria-label", "Delete " + labelFor(type, record));
+      remove.addEventListener("click", function() { openDelete(type, record); });
       wrap.append(edit, remove);
       cell.append(wrap);
     }
@@ -500,10 +554,28 @@
       document.getElementById("nav-members").textContent = String(members.length).padStart(2, "0");
       document.getElementById("nav-trainers").textContent = String(trainers.length).padStart(2, "0");
       document.getElementById("plan-count").textContent = String(new Set(members.map(function(member) { return member.plan; })).size).padStart(2, "0");
-      document.getElementById("member-table-count").textContent = members.length + (members.length === 1 ? " member record" : " member records");
-      document.getElementById("trainer-table-count").textContent = trainers.length + (trainers.length === 1 ? " trainer record" : " trainer records");
+      setCount("member", members.length);
+      setCount("trainer", trainers.length);
+      setCount("membership", memberships.length);
+      setCount("session", sessions.length);
+      setCount("payment", payments.length);
       fillRecent("recent-members", members, "member");
       fillRecent("recent-trainers", trainers, "trainer");
+
+      const peopleRows = document.getElementById("people-rows");
+      peopleRows.replaceChildren();
+      members.forEach(function(member) {
+        const row = peopleRows.insertRow();
+        addCell(row, "Member");
+        addCell(row, "#" + member.id, "id-cell");
+        makePersonCell(row, member, "member");
+      });
+      trainers.forEach(function(trainer) {
+        const row = peopleRows.insertRow();
+        addCell(row, "Trainer");
+        addCell(row, "#" + trainer.id, "id-cell");
+        makePersonCell(row, trainer, "trainer");
+      });
 
       ["Monthly", "Quarterly", "Yearly"].forEach(function(plan) {
         const count = members.filter(function(member) { return member.plan === plan; }).length;
@@ -515,7 +587,10 @@
       const memberRows = document.getElementById("member-rows");
       memberRows.replaceChildren();
       const search = document.getElementById("member-search").value.trim();
-      const visibleMembers = search ? members.filter(function(member) { return String(member.id) === search; }) : members;
+      const visibleMembers = members.filter(function(member) {
+        return !search || String(member.id).includes(search) || member.name.toLowerCase().includes(search.toLowerCase());
+      });
+      if (sortMembers) visibleMembers.sort(function(a, b) { return a.name.localeCompare(b.name); });
       visibleMembers.forEach(function(member) {
         const row = memberRows.insertRow();
         addCell(row, "#" + member.id, "id-cell");
@@ -539,6 +614,47 @@
         makeActions(row, "trainer", trainer);
       });
       document.getElementById("trainer-empty").hidden = trainers.length > 0;
+
+      const membershipRows = document.getElementById("membership-rows");
+      membershipRows.replaceChildren();
+      memberships.forEach(function(membership) {
+        const row = membershipRows.insertRow();
+        addCell(row, "#" + membership.memberId, "id-cell");
+        const member = members.find(function(item) { return item.id === membership.memberId; });
+        addCell(row, member ? member.plan : "—");
+        addCell(row, membership.startDate);
+        addCell(row, membership.endDate);
+        makeActions(row, "membership", membership);
+      });
+      document.getElementById("membership-empty").hidden = memberships.length > 0;
+
+      const sessionRows = document.getElementById("session-rows");
+      sessionRows.replaceChildren();
+      sessions.forEach(function(session) {
+        const row = sessionRows.insertRow();
+        addCell(row, "#" + session.id, "id-cell");
+        addCell(row, memberName(session.memberId));
+        addCell(row, trainerName(session.trainerId));
+        addCell(row, session.day + " · " + session.time);
+        makeActions(row, "session", session);
+      });
+      document.getElementById("session-empty").hidden = sessions.length > 0;
+
+      const paymentRows = document.getElementById("payment-rows");
+      paymentRows.replaceChildren();
+      payments.forEach(function(payment) {
+        const row = paymentRows.insertRow();
+        addCell(row, "#" + payment.id, "id-cell");
+        addCell(row, memberName(payment.memberId));
+        addCell(row, "Rs. " + payment.amount.toFixed(2));
+        const cell = row.insertCell();
+        const chip = document.createElement("span");
+        chip.className = "chip" + (payment.status === "Pending" ? " warm" : "");
+        chip.textContent = payment.status;
+        cell.append(chip);
+        makeActions(row, "payment", payment);
+      });
+      document.getElementById("payment-empty").hidden = payments.length > 0;
     }
 
     function message(text) {
@@ -549,73 +665,152 @@
       toastTimer = setTimeout(function() { toast.classList.remove("show"); }, 2600);
     }
 
-    function openRecord(type, person) {
+    function formError(text) {
+      const error = document.getElementById("form-error");
+      error.textContent = text;
+      error.hidden = !text;
+    }
+
+    function fillChoices(id, records) {
+      const select = document.getElementById(id);
+      select.replaceChildren();
+      records.forEach(function(record) {
+        select.add(new Option("#" + record.id + " · " + record.name, String(record.id)));
+      });
+    }
+
+    function openRecord(type, record) {
+      if (!record && ["membership", "session", "payment"].includes(type) && !members.length) {
+        message("Add a member first.");
+        return;
+      }
+      if (!record && type === "session" && !trainers.length) {
+        message("Add a trainer first.");
+        return;
+      }
       editingType = type;
-      editingId = person ? person.id : null;
+      editingId = record ? keyFor(type, record) : null;
       recordForm.reset();
-      document.getElementById("dialog-title").textContent = (person ? "Edit " : "Add ") + type;
-      document.getElementById("id-label").textContent = (type === "member" ? "Member" : "Trainer") + " ID";
-      document.getElementById("plan-field").hidden = type !== "member";
-      document.getElementById("specialty-field").hidden = type !== "trainer";
-      document.getElementById("record-specialty").required = type === "trainer";
-      document.getElementById("record-id").disabled = !!person;
-      if (person) {
-        document.getElementById("record-id").value = person.id;
-        document.getElementById("record-name").value = person.name;
-        if (type === "member") document.getElementById("record-plan").value = person.plan;
-        else document.getElementById("record-specialty").value = person.specialty;
+      formError("");
+      fillChoices("record-member", members);
+      fillChoices("record-trainer", trainers);
+      document.getElementById("dialog-title").textContent = (record ? "Edit " : "Add ") + type;
+      document.getElementById("dialog-description").textContent = record ? "Update the details below." : "Enter the record details below.";
+      document.getElementById("id-label").textContent = (type === "member" ? "Member" : type === "trainer" ? "Trainer" : type === "session" ? "Session" : "Payment") + " ID";
+      const fields = {
+        member: ["id", "name", "plan"],
+        trainer: ["id", "name", "specialty"],
+        membership: ["member", "start", "end"],
+        session: ["id", "member", "trainer", "day", "time"],
+        payment: ["id", "member", "amount", "status"]
+      };
+      ["id", "member", "trainer", "name", "plan", "specialty", "start", "end", "day", "time", "amount", "status"].forEach(function(field) {
+        const visible = fields[type].includes(field);
+        document.getElementById(field + "-field").hidden = !visible;
+        const input = document.getElementById("record-" + field);
+        input.required = visible;
+        input.disabled = !!record && ["id", "member", "trainer", "amount"].includes(field);
+      });
+      if (record) {
+        if (record.id) document.getElementById("record-id").value = record.id;
+        if (record.memberId) document.getElementById("record-member").value = record.memberId;
+        if (record.trainerId) document.getElementById("record-trainer").value = record.trainerId;
+        if (record.name) document.getElementById("record-name").value = record.name;
+        if (record.plan) document.getElementById("record-plan").value = record.plan;
+        if (record.specialty) document.getElementById("record-specialty").value = record.specialty;
+        if (record.startDate) document.getElementById("record-start").value = record.startDate;
+        if (record.endDate) document.getElementById("record-end").value = record.endDate;
+        if (record.day) document.getElementById("record-day").value = record.day;
+        if (record.time) document.getElementById("record-time").value = record.time;
+        if (record.amount) document.getElementById("record-amount").value = record.amount;
+        if (record.status) document.getElementById("record-status").value = record.status;
       }
       recordDialog.showModal();
     }
 
-    function openDelete(type, person) {
+    function openDelete(type, record) {
+      const id = keyFor(type, record);
+      if (type === "member" && (memberships.some(function(item) { return item.memberId === id; }) || sessions.some(function(item) { return item.memberId === id; }) || payments.some(function(item) { return item.memberId === id; }))) {
+        message("Remove this member's memberships, sessions and payments first.");
+        return;
+      }
+      if (type === "trainer" && sessions.some(function(item) { return item.trainerId === id; })) {
+        message("Remove this trainer's sessions first.");
+        return;
+      }
       deletingType = type;
-      deletingId = person.id;
-      document.getElementById("delete-description").textContent = "Remove " + person.name + " from the " + type + " list?";
+      deletingId = id;
+      document.getElementById("delete-description").textContent = "Remove " + labelFor(type, record) + " from the " + type + " records?";
       deleteDialog.showModal();
     }
 
     recordForm.addEventListener("submit", function(event) {
       event.preventDefault();
-      const records = editingType === "member" ? members : trainers;
-      const id = editingId === null ? Number(document.getElementById("record-id").value) : editingId;
+      formError("");
+      const type = editingType;
+      const records = recordsFor(type);
+      const adding = editingId === null;
+      const id = Number(document.getElementById("record-id").value);
+      const memberId = Number(document.getElementById("record-member").value);
+      const trainerId = Number(document.getElementById("record-trainer").value);
       const name = document.getElementById("record-name").value.trim();
-      const detail = editingType === "member" ? document.getElementById("record-plan").value : document.getElementById("record-specialty").value.trim();
-      if (!Number.isInteger(id) || id <= 0 || !name || !detail) {
-        message("Enter a valid ID, name and " + (editingType === "member" ? "plan." : "specialty."));
-        return;
+      const plan = document.getElementById("record-plan").value;
+      const specialty = document.getElementById("record-specialty").value.trim();
+      const startDate = document.getElementById("record-start").value;
+      const endDate = document.getElementById("record-end").value;
+      const day = document.getElementById("record-day").value.trim();
+      const time = document.getElementById("record-time").value.trim();
+      const amount = Number(document.getElementById("record-amount").value);
+      const status = document.getElementById("record-status").value;
+      if (["member", "trainer", "session", "payment"].includes(type) && adding && (!Number.isInteger(id) || id <= 0)) return formError("Enter a positive ID.");
+      if (adding && ["member", "trainer", "session", "payment"].includes(type) && records.some(function(item) { return item.id === id; })) return formError("That ID already exists.");
+      if (["member", "trainer"].includes(type) && !name) return formError("Enter a name.");
+      if (type === "trainer" && !specialty) return formError("Enter a specialty.");
+      if (["membership", "session", "payment"].includes(type) && !members.some(function(item) { return item.id === memberId; })) return formError("Choose an existing member.");
+      if (type === "membership") {
+        if (adding && memberships.some(function(item) { return item.memberId === memberId; })) return formError("This member already has a membership.");
+        if (!startDate || !endDate || endDate < startDate) return formError("Enter valid dates, with the end date after the start date.");
       }
-      if (editingId === null && records.some(function(person) { return person.id === id; })) {
-        message("That ID already exists.");
-        return;
+      if (type === "session") {
+        if (!trainers.some(function(item) { return item.id === trainerId; })) return formError("Choose an existing trainer.");
+        if (!day || !time) return formError("Enter a day and time.");
       }
-      if (editingId === null) {
-        const person = editingType === "member" ? { id: id, name: name, plan: detail } : { id: id, name: name, specialty: detail };
-        records.push(person);
+      if (type === "payment" && adding && (!Number.isFinite(amount) || amount <= 0)) return formError("Enter an amount greater than zero.");
+      if (adding) {
+        if (type === "member") records.push({ id: id, name: name, plan: plan });
+        if (type === "trainer") records.push({ id: id, name: name, specialty: specialty });
+        if (type === "membership") records.push({ memberId: memberId, startDate: startDate, endDate: endDate });
+        if (type === "session") records.push({ id: id, memberId: memberId, trainerId: trainerId, day: day, time: time });
+        if (type === "payment") records.push({ id: id, memberId: memberId, amount: amount, status: status });
       } else {
-        const person = records.find(function(item) { return item.id === editingId; });
-        if (person) {
-          person.name = name;
-          if (editingType === "member") person.plan = detail;
-          else person.specialty = detail;
-        }
+        const record = records.find(function(item) { return keyFor(type, item) === editingId; });
+        if (type === "member") { record.name = name; record.plan = plan; }
+        if (type === "trainer") { record.name = name; record.specialty = specialty; }
+        if (type === "membership") { record.startDate = startDate; record.endDate = endDate; }
+        if (type === "session") { record.day = day; record.time = time; }
+        if (type === "payment") record.status = status;
       }
       recordDialog.close();
       render();
-      message(editingType === "member" ? "Member saved." : "Trainer saved.");
+      message(type.charAt(0).toUpperCase() + type.slice(1) + " saved.");
     });
 
     document.getElementById("confirm-delete").addEventListener("click", function() {
-      const records = deletingType === "member" ? members : trainers;
-      const index = records.findIndex(function(person) { return person.id === deletingId; });
+      const records = recordsFor(deletingType);
+      const index = records.findIndex(function(record) { return keyFor(deletingType, record) === deletingId; });
       if (index !== -1) records.splice(index, 1);
       deleteDialog.close();
       render();
-      message(deletingType === "member" ? "Member deleted." : "Trainer deleted.");
+      message(deletingType.charAt(0).toUpperCase() + deletingType.slice(1) + " deleted.");
     });
     document.getElementById("cancel-record").addEventListener("click", function() { recordDialog.close(); });
     document.getElementById("cancel-delete").addEventListener("click", function() { deleteDialog.close(); });
     document.getElementById("member-search").addEventListener("input", render);
+    document.getElementById("sort-members").addEventListener("click", function() {
+      sortMembers = !sortMembers;
+      this.textContent = sortMembers ? "Original order" : "Sort by name";
+      render();
+    });
     navButtons.forEach(function(button) { button.addEventListener("click", function() { showPage(button.dataset.page); }); });
     document.querySelectorAll("[data-open-page]").forEach(function(button) { button.addEventListener("click", function() { showPage(button.dataset.openPage); }); });
     document.querySelectorAll("[data-add]").forEach(function(button) { button.addEventListener("click", function() { openRecord(button.dataset.add); }); });
